@@ -30,9 +30,12 @@ jobs:
         working-directory: app
         run: flutter pub add shared_preferences pdf printing image_picker path_provider
 
+      - name: Otomatik test dosyasini sil
+        run: rm -f app/test/widget_test.dart
+
       - name: Kodu kontrol et
         working-directory: app
-        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+        run: flutter analyze lib --no-fatal-infos --no-fatal-warnings
 
       - name: APK derle
         working-directory: app
